@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Reserve surplus meals at Elon for less. A class prototype.">
+  <title>CampusBite - Tonight's surplus meals at Elon (demo)</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="#/tonight">
+      <img src="img/logo.png" alt="" width="32" height="32">
+      CampusBite
+    </a>
+    <button class="clock" id="clock" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span class="sr">Demo time</span>
+      <span class="num" id="clockText">7:15 PM</span>
+    </button>
+  </header>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#/tonight" data-tab="tonight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Tonight</span>
+    </a>
+    <a href="#/pickups" data-tab="pickups">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM13 5v2M13 17v2M13 11v2"/></svg>
+      <span>Pickups</span>
+      <b class="badge num" id="badge" hidden></b>
+    </a>
+    <a href="#/impact" data-tab="impact">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      <span>Impact</span>
+    </a>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="noscript">CampusBite needs JavaScript to show tonight's meals.</p></noscript>
+
+    <section id="view-tonight" class="split" aria-labelledby="tonightTitle">
+      <div class="list-col" id="listCol">
+        <h1 id="tonightTitle" tabindex="-1">Tonight's pickups</h1>
+        <p class="lede" id="summary"></p>
+        <div class="filters">
+          <div class="chips" id="chips" role="group" aria-label="Food type"></div>
+          <label class="place">
+            <span>Place</span>
+            <select id="place"></select>
+          </label>
+        </div>
+        <div id="list"></div>
+      </div>
+      <div class="detail-col">
+        <article id="detail" class="detail" aria-labelledby="detailTitle" hidden></article>
+      </div>
+    </section>
+
+    <section id="view-pickups" class="narrow" hidden></section>
+    <section id="view-impact" class="narrow" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <p>CampusBite is a class prototype for Elon University. Meals, prices and payments are simulated.</p>
+    <button class="btn text" type="button" id="resetOpen">Reset demo</button>
+  </footer>
+
+  <dialog id="demoSheet" class="sheet" aria-labelledby="demoTitle">
+    <h2 id="demoTitle">Demo time <span class="num" id="demoNow" aria-live="polite"></span></h2>
+    <p>This demo starts at 7:15 PM when you first open it and runs in real time.</p>
+    <button class="btn primary" type="button" id="skip">Skip ahead 15 min</button>
+    <button class="btn secondary" type="button" id="restartOpen">Restart tonight's demo</button>
+    <form method="dialog"><button class="btn text">Close</button></form>
+  </dialog>
+
+  <dialog id="resetDialog" class="sheet" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">Reset the demo?</h2>
+    <p>This clears your pickups on this device and restarts tonight at 7:15 PM.</p>
+    <button class="btn primary" type="button" id="resetConfirm">Reset demo</button>
+    <form method="dialog"><button class="btn secondary">Keep my pickups</button></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <!-- Optional motion. async so a slow or blocked CDN never delays the app. -->
+  <script async src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" onload="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js';document.body.appendChild(s)"></script>
+</body>
+</html>
